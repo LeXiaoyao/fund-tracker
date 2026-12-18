@@ -1,0 +1,459 @@
+{
+  "settings": {
+    "hold_years": [
+      "auto"
+    ],
+    "compare_s1": "auto",
+    "compare_s2": "auto",
+    "top_n": 10,
+    "max_pages": 1,
+    "github_owner": "LeXiaoyao",
+    "github_repo": "fund-tracker",
+    "github_branch": "main"
+  },
+  "public_funds": [
+    {
+      "manager": "张坤",
+      "codes": [
+        "005827"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "朱少醒",
+      "codes": [
+        "161005"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "侯昊",
+      "codes": [
+        "161725"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "刘彦春",
+      "codes": [
+        "260108"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "傅鹏博",
+      "codes": [
+        "007119"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "赵枫",
+      "codes": [
+        "008969"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "萧楠",
+      "codes": [
+        "010340"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "任桀",
+      "codes": [
+        "022364",
+        "022365",
+        "024736",
+        "024735"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "葛兰",
+      "codes": [
+        "006228",
+        "006229",
+        "001000",
+        "003095",
+        "003096"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "崔宸龙",
+      "codes": [
+        "023458",
+        "024317",
+        "017929",
+        "014729",
+        "013157",
+        "001972",
+        "005669",
+        "006924"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "赵诣",
+      "codes": [
+        "016709"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "周蔚文",
+      "codes": [
+        "001938",
+        "011264",
+        "006529",
+        "004237",
+        "001117"
+      ],
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "manager": "董承非",
+      "enabled": false,
+      "codes": [],
+      "note": "原代码 161725 由侯昊管理"
+    }
+  ],
+  "private_funds": [
+    {
+      "manager": "冯柳",
+      "type": "gudong",
+      "codes": [
+        "5333"
+      ],
+      "funds": [
+        "高毅邻山1号远望基金"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "邹俊",
+      "type": "gudong",
+      "codes": [
+        "496415",
+        "288038"
+      ],
+      "funds": [
+        "盛天价值精选3号",
+        "盛天阿尔法"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "邓晓峰",
+      "type": "gudong",
+      "codes": [
+        "142951"
+      ],
+      "funds": [
+        "高毅晓峰2号致信基金"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "邱国鹭",
+      "type": "gudong",
+      "codes": [
+        "409841"
+      ],
+      "funds": [
+        "高毅国鹭1号崇远基金"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "孙庆瑞",
+      "type": "gudong",
+      "codes": [
+        "317816"
+      ],
+      "funds": [
+        "高毅庆瑞6号瑞行基金"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "葛卫东",
+      "type": "gudong",
+      "codes": [
+        "4147"
+      ],
+      "funds": [
+        "葛卫东"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "章建平",
+      "type": "gudong",
+      "codes": [
+        "10823"
+      ],
+      "funds": [
+        "章建平"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "陈小群",
+      "type": "gudong",
+      "codes": [
+        "112563"
+      ],
+      "funds": [
+        "陈小群"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "林园",
+      "type": "niusans",
+      "codes": [
+        "林园"
+      ],
+      "funds": [
+        "林园相关产品"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "梁宏",
+      "type": "niusans",
+      "codes": [
+        "希瓦"
+      ],
+      "funds": [
+        "梁宏相关产品"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "景林",
+      "type": "niusans",
+      "codes": [
+        "景林"
+      ],
+      "funds": [
+        "景林相关产品"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "彤源",
+      "type": "niusans",
+      "codes": [
+        "彤源"
+      ],
+      "funds": [
+        "彤源相关产品"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "日斗",
+      "type": "niusans",
+      "codes": [
+        "日斗"
+      ],
+      "funds": [
+        "深圳市日斗投资管理有限公司（王文）"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "吴伟志",
+      "type": "niusans",
+      "codes": [
+        "中欧瑞博"
+      ],
+      "funds": [
+        "深圳市中欧瑞博投资管理股份有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "上海重阳",
+      "type": "niusans",
+      "codes": [
+        "上海重阳"
+      ],
+      "funds": [
+        "上海重阳投资管理股份有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "大朴",
+      "type": "niusans",
+      "codes": [
+        "大朴"
+      ],
+      "funds": [
+        "上海大朴资产管理有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "淡水泉",
+      "type": "niusans",
+      "codes": [
+        "淡水泉"
+      ],
+      "funds": [
+        "淡水泉(北京)投资管理有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "东方港湾",
+      "type": "niusans",
+      "codes": [
+        "东方港湾"
+      ],
+      "funds": [
+        "深圳东方港湾投资管理股份有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "红筹投资",
+      "type": "niusans",
+      "codes": [
+        "红筹投资"
+      ],
+      "funds": [
+        "深圳市红筹投资有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "开思",
+      "type": "niusans",
+      "codes": [
+        "开思"
+      ],
+      "funds": [
+        "上海开思私募基金管理有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "康曼德",
+      "type": "niusans",
+      "codes": [
+        "康曼德"
+      ],
+      "funds": [
+        "深圳市康曼德资本管理有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "宽远",
+      "type": "niusans",
+      "codes": [
+        "宽远"
+      ],
+      "funds": [
+        "上海宽远资产管理有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "睿郡",
+      "type": "niusans",
+      "codes": [
+        "睿郡"
+      ],
+      "funds": [
+        "上海睿郡资产管理有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "拾贝",
+      "type": "niusans",
+      "codes": [
+        "拾贝"
+      ],
+      "funds": [
+        "上海拾贝能信私募基金管理合伙企业"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "九坤",
+      "type": "niusans",
+      "codes": [
+        "九坤"
+      ],
+      "funds": [
+        "九坤投资(北京)有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "进化论",
+      "type": "niusans",
+      "codes": [
+        "进化论"
+      ],
+      "funds": [
+        "海南进化论私募基金管理有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "凯丰",
+      "type": "niusans",
+      "codes": [
+        "凯丰"
+      ],
+      "funds": [
+        "深圳市凯丰投资管理有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "乐瑞",
+      "type": "niusans",
+      "codes": [
+        "北京乐瑞资产管理有限公司"
+      ],
+      "funds": [
+        "北京乐瑞资产管理有限公司"
+      ],
+      "enabled": true
+    },
+    {
+      "manager": "银叶",
+      "type": "niusans",
+      "codes": [
+        "上海银叶投资有限公司"
+      ],
+      "funds": [
+        "上海银叶投资有限公司"
+      ],
+      "enabled": true
+    }
+  ]
+}

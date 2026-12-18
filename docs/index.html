@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>基金经理持仓与调仓追踪看板</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>基金经理持仓与调仓追踪看板</h1>
+        <div class="subtitle">公募重仓 + 百亿私募 / 知名牛散持股追踪 · GitHub Pages 托管 + 周一、周四 09:00 更新</div>
+      </div>
+      <div id="metaUpdated" class="meta-pill">数据加载中...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">调仓异动流</button>
+      <button class="tab-btn" data-tab="consensus">大佬共识与分歧</button>
+      <button class="tab-btn" data-tab="manager">单经理深度视图</button>
+      <button class="tab-btn" data-tab="stock">单股票穿透反查</button>
+      <button class="tab-btn" data-tab="config">基金经理配置中心</button>
+    </nav>
+
+    <!-- Tab 1: 调仓异动流 -->
+    <section id="tab-overview" class="tab-panel active">
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">持仓与调仓明细</h2><small>新进披露指上季未见、本季披露，不代表首次买入。未披露不代表清仓。</small>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnResetFilters" class="btn btn-sm">重置筛选</button>
+            <button id="btnExportCsv" class="btn btn-primary btn-sm">导出当前筛选 CSV</button>
+          </div>
+        </div>
+
+        <div class="filters-bar">
+          <input id="filterSearch" type="text" placeholder="搜索股票名 / 6位代码 / 经理 / 产品..." style="min-width:230px;flex:1;" />
+          <select id="filterCategory">
+            <option value="">全部资金类型</option>
+            <option value="私募/牛散">私募 / 牛散</option>
+            <option value="公募基金">公募基金</option>
+          </select>
+          <select id="filterManager">
+            <option value="">全部基金经理 / 机构</option>
+          </select>
+          <select id="filterChange">
+            <option value="">全部变动类型</option>
+            <option value="新进披露">新进披露</option><option value="重仓">重仓</option><option value="新进">新进</option>
+            <option value="增持">增持</option>
+            <option value="未变">未变</option>
+            <option value="减持">减持</option>
+            <option value="清仓/退出">清仓/退出</option>
+            <option value="重仓">重仓</option>
+          </select>
+          <select id="filterYear">
+            <option value="">全部年份</option>
+          </select>
+          <select id="filterSort">
+            <option value="date_desc">按报告期倒序</option>
+            <option value="shares_desc">按持股数(万股)降序</option>
+            <option value="manager_asc">按基金经理排序</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>报告期</th>
+                <th>资金类型</th>
+                <th>基金经理/机构</th>
+                <th>股票代码</th>
+                <th>股票名称</th>
+                <th class="num">持股数(万股)</th>
+                <th class="num">占比</th>
+                <th>变动</th>
+                <th>产品名称</th>
+              </tr>
+            </thead>
+            <tbody id="overviewTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <div id="pageInfo">共 0 条记录</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button id="btnPrevPage" class="btn btn-sm">上一页</button>
+            <span id="pageNum">1 / 1</span>
+            <button id="btnNextPage" class="btn btn-sm">下一页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: 大佬共识与分歧 -->
+    <section id="tab-consensus" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">多位基金经理共同持有 / 买卖分歧标的</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <label style="font-size:13px;color:var(--muted);">时间窗口：</label>
+            <select id="consensusRange">
+              <option value="2026">2026 年以来</option>
+              <option value="2025">2025 年以来</option>
+              <option value="all" selected>全部历史</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>股票代码</th>
+                <th>股票名称</th>
+                <th class="num">持有经理数</th>
+                <th>信号判断</th>
+                <th>涉及经理/机构</th>
+                <th>变动分布</th>
+                <th>最新报告期</th>
+              </tr>
+            </thead>
+            <tbody id="consensusTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 单经理深度视图 -->
+    <section id="tab-manager" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">单基金经理 / 机构持仓画像</h2>
+          <select id="singleManagerSelect" style="min-width:220px;"></select>
+        </div>
+        <div id="managerSummary" class="kpi-grid"></div>
+        <div id="managerActionBars" style="max-width:560px;margin-bottom:16px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>报告期</th>
+                <th>股票代码</th>
+                <th>股票名称</th>
+                <th class="num">持股数(万股)</th>
+                <th class="num">占比</th>
+                <th>变动</th>
+                <th>产品名称</th>
+              </tr>
+            </thead>
+            <tbody id="managerTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: 单股票穿透反查 -->
+    <section id="tab-stock" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">按股票代码 / 名称反查大资金历史进出</h2>
+        </div>
+        <div class="filters-bar">
+          <input id="stockSearchInput" type="text" placeholder="输入 6 位股票代码或名称，例如 002415 或 海康威视" style="min-width:280px;flex:1;" />
+          <button id="btnStockSearch" class="btn btn-primary">穿透查询</button>
+        </div>
+        <div id="hotStockChips" class="chips"></div>
+        <div id="stockResultSummary" style="font-size:13px;color:var(--muted);margin-bottom:10px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>报告期</th>
+                <th>资金类型</th>
+                <th>基金经理/机构</th>
+                <th class="num">持股数(万股)</th>
+                <th class="num">占比</th>
+                <th>变动</th>
+                <th>产品名称</th>
+              </tr>
+            </thead>
+            <tbody id="stockTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: 基金经理配置中心 -->
+    <section id="tab-config" class="tab-panel">
+      <div class="notice">
+        <strong>可配置说明：</strong>你可以在下方直接增删或停用公募基金经理与私募/牛散名单（草稿会自动保存在浏览器本地）。修改完成后，可一键<strong>下载 managers.json</strong> 或跳转到 GitHub 在线编辑页提交；如配置了个人 GitHub Token，还可直接从网页推送配置，下次定时同步生效。
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">采集参数 & 同步到 GitHub</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnResetConfig" class="btn btn-sm">还原为仓库配置</button>
+            <button id="btnCopyConfig" class="btn btn-sm">复制 JSON</button>
+            <button id="btnDownloadConfig" class="btn btn-sm">下载 managers.json</button>
+            <a id="btnOpenGhEdit" class="btn btn-primary btn-sm" target="_blank" rel="noopener">去 GitHub 在线编辑</a>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label class="kpi-label">年份（auto 滚动两年）</label>
+            <input id="cfgHoldYears" type="text" style="width:100%;margin-top:4px;" />
+          </div>
+          <div>
+            <label class="kpi-label">公募变动起始季度（auto 上季）</label>
+            <input id="cfgS1" type="text" style="width:100%;margin-top:4px;" />
+          </div>
+          <div>
+            <label class="kpi-label">公募变动结束季度（auto 最新）</label>
+            <input id="cfgS2" type="text" style="width:100%;margin-top:4px;" />
+          </div>
+          <div>
+            <label class="kpi-label">公募前 N 重仓</label>
+            <input id="cfgTopN" type="number" min="1" max="50" style="width:100%;margin-top:4px;" />
+          </div>
+          <div>
+            <label class="kpi-label">私募最大翻页数</label>
+            <input id="cfgMaxPages" type="number" min="1" max="10" style="width:100%;margin-top:4px;" />
+          </div>
+        </div>
+
+        <details class="gh-sync">
+          <summary>进阶：直接在网页一键保存配置到 GitHub （需 Fine-grained PAT）</summary>
+          <div style="font-size:12px;color:var(--muted);margin:8px 0;">
+            Token 只在本次页面使用，仅用于直连 <code>api.github.com</code>（需要仓库 <code>Contents: Read & Write</code> 权限）。
+          </div>
+          <div class="form-grid">
+            <input id="ghOwner" type="text" placeholder="GitHub 用户名 (如 LeXiaoyao)" />
+            <input id="ghRepo" type="text" placeholder="仓库名 (如 fund-tracker)" />
+            <input id="ghBranch" type="text" placeholder="分支 (如 main)" />
+            <input id="ghToken" type="password" placeholder="GitHub Personal Access Token" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnSaveGhCreds" class="btn btn-sm">仅保存仓库地址</button>
+            <button id="btnPushConfigToGh" class="btn btn-primary btn-sm">提交配置到 GitHub</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="config-grid">
+        <!-- 公募配置 -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">公募基金经理列表 (<span id="pubCfgCount">0</span>)</h3>
+          </div>
+          <div class="form-grid">
+            <input id="newPubManager" type="text" placeholder="经理姓名（如 张坤）" />
+            <input id="newPubCodes" type="text" placeholder="基金代码，逗号分隔（如 005827）" />
+            <button id="btnAddPub" class="btn btn-primary btn-sm">添加公募经理</button>
+          </div>
+          <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>启用</th>
+                  <th>经理</th>
+                  <th>基金代码</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="pubConfigTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 私募配置 -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">私募机构 / 牛散列表 (<span id="privCfgCount">0</span>)</h3>
+          </div>
+          <div class="form-grid">
+            <input id="newPrivManager" type="text" placeholder="名称（如 冯柳 / 景林）" />
+            <select id="newPrivType">
+              <option value="niusans">niusans（机构聚合）</option>
+              <option value="gudong">gudong（单产品/牛散）</option>
+            </select>
+            <input id="newPrivCodes" type="text" placeholder="代码或机构名，逗号分隔" />
+            <input id="newPrivFunds" type="text" placeholder="产品展示名（可选）" />
+            <button id="btnAddPriv" class="btn btn-primary btn-sm">添加私募/牛散</button>
+          </div>
+          <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>启用</th>
+                  <th>名称</th>
+                  <th>类型</th>
+                  <th>代码/关键词</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="privConfigTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- 离线回退数据（双击本地 index.html 时生效；GitHub Pages 上会自动优先 fetch 最新 JSON） -->
+  <script src="./data/bootstrap.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
