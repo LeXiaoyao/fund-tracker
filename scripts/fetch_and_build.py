@@ -718,14 +718,14 @@ def merge_private(old, fresh, enabled):
         key = tuple(r[k] for k in ("manager","fund_name","stock_code","report_date"))
         if not re.fullmatch(r"[0-9]{6}",r["stock_code"]) or not r["fund_name"]:
             continue
-        if clean_text(r["stock_name"]) and not r["stock_name"].isdigit():
+        if clean_text(r["stock_name"]) and not r["stock_name"].isdigit() and r["stock_name"] != "名称待核":
             names[r["stock_code"]] = r["stock_name"]
         prior = merged.get(key)
         if prior and r["change"] == "未披露" and prior["shares"] == r["shares"]:
             r["change"] = prior["change"]
         merged[key] = r
     for r in merged.values():
-        if not r["stock_name"] or r["stock_name"].isdigit():
+        if not r["stock_name"] or r["stock_name"].isdigit() or r["stock_name"] == "名称待核":
             r["stock_name"] = names.get(r["stock_code"],"名称待核")
     return sorted(merged.values(), key=lambda r:(r["report_date"],r["manager"],r["fund_name"],r["stock_code"]), reverse=True)
 
@@ -832,6 +832,21 @@ def main() -> None:
                 logging.warning("本次私募采集为空（可能受站点网络或反爬影响），保留历史私募快照")
 
             private_records = merge_private(private_records, fresh, {x.manager for x in private_cfgs})
+            if fresh and not args.no_enrich_names:
+                missing = sorted({r["stock_code"] for r in private_records if r["stock_name"] == "名称待核"})
+                for code in missing:
+                    try:
+                        res = requests.get(f"http://www.tetegu.com/gupiao/{code}.html",timeout=6)
+                        res.raise_for_status()
+                        title = BeautifulSoup(res.content,"lxml").title
+                        match = re.match(r"^([^<>]{1,24}?)股票-",title.get_text(strip=True) if title else "")
+                        if match:
+                            for row in private_records:
+                                if row["stock_code"] == code:
+                                    row["stock_name"] = match[1]
+                        time.sleep(.4)
+                    except requests.RequestException:
+                        logging.warning("名称待核 %s",code)
             logging.info("私募原始 %d 清洗 %d 合并 %d", len(raw_priv),len(fresh),len(private_records))
 
     all_dates = [r["report_date"] for r in private_records + public_records if r.get("report_date")]
